@@ -47,7 +47,8 @@ public final class Licencia {
      * Llave pública del Generador de licencias (botón "Copiar llave pública").
      * Formato <RSAKeyValue><Modulus>…</Modulus><Exponent>…</Exponent></RSAKeyValue>.
      */
-    static final String LLAVE_PUBLICA_XML = "";
+    static final String LLAVE_PUBLICA_XML =
+            "<RSAKeyValue><Modulus>3YY9xtndvx6bMd0wMs+WCN+hEnTmDPwFP2m7YhGOvGTz3rlJgJzunnhDg8kIrVJcOpgFm+RRpiHujl/JKbcJkUP8HNGnszN5tTLoeOUQ+SepBAH4h/XccCTR163xkbj5Sa0izRC0EjtTkznFW3+f/NTwxadSN4cr0qoZcdgPsSB8BfIfqFwBx1ULkRZ4HSHijZINMHEmK4udkheqaJyM65IRDXan9cAmbXsQA6tcWAORiD1tJkCXAA6KAjrjHEnG1SgWmNWClmk8e0qZCF1D7ym3s6gZOXTlO/esJakSN9RwXdmPpwa6goYELxsFXathPaeGF8wHccXgtCUH5QWHdBpmzgy16qdIKwJUJkHWWblRtIoJqy3Rcm9FUsyZun4HnhAwtjtHW8WAghesEz3FdOBIfryQ5VWKeW2VgKZnWpk+WC4wv3Dx2ejOKSHz3t9feaqFnJin3ufloJXjwF/RTaW9mNadA3vZGgIgvAsZOZeqNfoOj0ayp/QqW1gsz9kl</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
 
     private static final String PREFS = "licencia_fmues_v1";
     private static final String CLAVE_TEXTO = "texto";
