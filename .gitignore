@@ -1,0 +1,20 @@
+# Firma: NUNCA subir la llave ni sus contraseñas
+*.jks
+*.keystore
+keystore.properties
+
+# Rutas locales de cada PC
+local.properties
+
+# Compilación
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.idsig
+
+# IDE
+.idea/
+*.iml
+.DS_Store

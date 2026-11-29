@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="divider">#d8dee4</color>
+    <color name="fmues_blue">#003366</color>
+    <color name="fmues_blue_dark">#00264d</color>
+    <color name="fmues_red">#e21010</color>
+    <color name="text_primary">#15202b</color>
+    <color name="text_secondary">#536471</color>
+    <color name="white">#ffffff</color>
+</resources>

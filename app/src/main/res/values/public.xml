@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="color" name="divider" id="0x7f010000" />
+    <public type="color" name="fmues_blue" id="0x7f010001" />
+    <public type="color" name="fmues_blue_dark" id="0x7f010002" />
+    <public type="color" name="fmues_red" id="0x7f010003" />
+    <public type="color" name="text_primary" id="0x7f010006" />
+    <public type="color" name="text_secondary" id="0x7f010007" />
+    <public type="color" name="white" id="0x7f010009" />
+    <public type="drawable" name="button_primary" id="0x7f020001" />
+    <public type="drawable" name="institution_card" id="0x7f020003" />
+    <public type="drawable" name="panel_background" id="0x7f020004" />
+    <public type="drawable" name="ues_escudo" id="0x7f020006" />
+    <public type="id" name="btnContinueAfterIncident" id="0x7f030000" />
+    <public type="id" name="btnPilotTechnicalLog" id="0x7f030001" />
+    <public type="id" name="btnReturnCampus" id="0x7f030002" />
+    <public type="id" name="btnStudentAccess" id="0x7f030003" />
+    <public type="id" name="completionPanel" id="0x7f030004" />
+    <public type="id" name="incidentOverlay" id="0x7f030005" />
+    <public type="id" name="progressBar" id="0x7f030006" />
+    <public type="id" name="txtBuildInfo" id="0x7f030007" />
+    <public type="id" name="txtCompletionMessage" id="0x7f030008" />
+    <public type="id" name="txtConnection" id="0x7f030009" />
+    <public type="id" name="txtDiagnostics" id="0x7f03000a" />
+    <public type="id" name="txtIncidentCount" id="0x7f03000b" />
+    <public type="id" name="txtIncidentReason" id="0x7f03000c" />
+    <public type="id" name="txtIncidentTitle" id="0x7f03000d" />
+    <public type="id" name="txtMode" id="0x7f03000e" />
+    <public type="id" name="txtPenaltyStatus" id="0x7f03000f" />
+    <public type="id" name="txtPenaltyTimer" id="0x7f030010" />
+    <public type="id" name="txtRecoveryDetails" id="0x7f030011" />
+    <public type="id" name="webView" id="0x7f030012" />
+    <public type="layout" name="activity_browser" id="0x7f040000" />
+    <public type="layout" name="activity_start" id="0x7f040001" />
+    <public type="mipmap" name="ic_launcher" id="0x7f050000" />
+    <public type="mipmap" name="ic_launcher_round" id="0x7f050001" />
+    <public type="string" name="app_name" id="0x7f060000" />
+    <public type="string" name="campus_url" id="0x7f060001" />
+    <public type="string" name="secure_navigation" id="0x7f060005" />
+    <public type="style" name="Theme.NavegadorSeguroFMUES" id="0x7f070000" />
+</resources>

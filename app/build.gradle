@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Datos de firma: se leen de un archivo FUERA del proyecto para que la contraseña
+// nunca quede dentro del código. Ver C:\Users\ADMIN\Documents\NavegadorSeguro-firma
+def firmaProps = new Properties()
+def firmaFile = new File(System.getProperty('user.home'), 'Documents/NavegadorSeguro-firma/keystore.properties')
+if (firmaFile.exists()) {
+    firmaFile.withInputStream { firmaProps.load(it) }
+}
+
+android {
+    namespace "sv.edu.ues.fm.navegadorseguro"
+    compileSdk 37
+
+    defaultConfig {
+        // Identificador nuevo: la versión original (sv.edu.ues.fm.navegadorseguro) quedó
+        // atada a una llave perdida, así que esta se instala junto a la anterior.
+        applicationId 'sv.edu.ues.fm.navegadorseguro2'
+        minSdk 26
+        targetSdk 37
+        versionCode 52
+        versionName "12.0"
+    }
+
+    signingConfigs {
+        release {
+            if (firmaFile.exists()) {
+                storeFile new File(firmaFile.parentFile, firmaProps['storeFile'])
+                storePassword firmaProps['storePassword']
+                keyAlias firmaProps['keyAlias']
+                keyPassword firmaProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (firmaFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    buildFeatures {
+        buildConfig = false
+    }
+}
+
+dependencies {
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '2000']
+}

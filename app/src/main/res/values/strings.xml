@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navegador Seguro FMUES</string>
+    <string name="campus_url">https://campus.ues.edu.sv/login/index.php</string>
+    <string name="secure_navigation">NAVEGACIÓN SEGURA</string>
+</resources>
