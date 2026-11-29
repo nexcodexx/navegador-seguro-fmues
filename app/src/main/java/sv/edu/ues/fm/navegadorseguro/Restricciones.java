@@ -15,7 +15,7 @@ import java.util.Locale;
  * Lo que NO depende de estos interruptores (y por lo tanto sigue funcionando siempre):
  * - Integración Moodle/SEB: detección de config.php, descarga del .seb, Config Key,
  *   validate_quiz_access, lista blanca de parámetros de URL (y2).
- * - Bloqueo del intento si no se cargó la configuración SEB del cuestionario (f3.b).
+ * - (El bloqueo del intento sin configuración SEB ahora tiene su propio interruptor.)
  * - "Recuperar examen", monitor de conexión, bitácora técnica y diagnóstico.
  * - Descargas bloqueadas (salvo el .seb) y diálogos de contraseña protegidos contra capturas.
  *
@@ -56,6 +56,15 @@ public final class Restricciones {
 
     /** Desactiva la pulsación larga en la página (seleccionar y copiar texto). */
     public static final boolean BLOQUEAR_COPIAR = false;
+
+    /**
+     * No deja abrir el intento (startattempt/attempt/processattempt/summary) hasta que se
+     * cargue la configuración SEB del cuestionario con contraseña de salida. Muestra la
+     * página "Falta la configuración del examen" o el aviso "Carga la configuración...".
+     * Apagado: el intento se abre aunque no se haya cargado la configuración. Si el
+     * cuestionario exige SEB en Moodle, Moodle sigue pidiendo su validación: eso no cambia.
+     */
+    public static final boolean EXIGIR_CONFIG_SEB = false;
 
     /** Pide la contraseña de salida de Moodle para salir después de entregar el examen. */
     public static final boolean SALIDA_CON_CONTRASENA = false;

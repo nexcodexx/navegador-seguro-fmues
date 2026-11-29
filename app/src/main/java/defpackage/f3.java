@@ -48,6 +48,9 @@ public final class f3 extends WebViewClient {
     }
 
     public final boolean b(String str) {
+        if (!Restricciones.EXIGIR_CONFIG_SEB) {
+            return false;
+        }
         Uri uri = Uri.parse(str);
         return u3.v(uri.getHost(), "campus.ues.edu.sv") && e2.p("/mod/quiz/startattempt.php", "/mod/quiz/attempt.php", "/mod/quiz/processattempt.php", "/mod/quiz/summary.php").contains(uri.getPath()) && !((Boolean) this.f.b()).booleanValue();
     }
