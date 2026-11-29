@@ -21,7 +21,7 @@ En otra PC: abre el generador, elige **No** e importa tu `llave-privada.xml`.
 
 ## Emitir una licencia
 
-1. Institución y correo del responsable.
+1. Institución y correo del cliente (cualquier correo: Gmail, Hotmail, etc.).
 2. Vigencia: fecha, atajos (6 meses, 1 año, 2 años) o *Sin vencimiento*.
    La licencia vale hasta el final de ese día.
 3. **Generar licencia** → guarda el `.safelicense` (por defecto en

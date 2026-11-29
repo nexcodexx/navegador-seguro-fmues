@@ -117,7 +117,7 @@ public final class LicenciaActivity extends Activity {
         tituloEstado.setTextColor(0xFF1B7F4B);
         tituloEstado.setText("✓  Licencia activa");
         cuerpoEstado.setText("Institución: " + d.institucion
-                + "\nResponsable: " + d.correo
+                + "\nCorreo: " + d.correo
                 + "\nVigencia: " + (d.vence == null ? "sin vencimiento" : "hasta el " + d.venceTexto()));
         cajaEstado.setVisibility(View.VISIBLE);
         botonArchivo.setText("Continuar");

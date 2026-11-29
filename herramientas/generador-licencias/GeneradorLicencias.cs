@@ -474,9 +474,9 @@ namespace NavegadorSeguroLicencias
             campos.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 380));
 
             campos.Controls.Add(Estilo.Etiqueta("INSTITUCIÓN"), 0, 0);
-            campos.Controls.Add(Estilo.Etiqueta("CORREO DEL RESPONSABLE"), 1, 0);
+            campos.Controls.Add(Estilo.Etiqueta("CORREO DEL CLIENTE"), 1, 0);
             txtInstitucion = Caja("Ej.: Facultad de Medicina UES");
-            txtCorreo = Caja("correo@institucion.edu.sv");
+            txtCorreo = Caja("nombre@gmail.com");
             campos.Controls.Add(txtInstitucion, 0, 1);
             campos.Controls.Add(txtCorreo, 1, 1);
             f.Controls.Add(campos);
