@@ -7,6 +7,7 @@ import android.view.Window;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
+import sv.edu.ues.fm.navegadorseguro.Restricciones;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
 /* JADX INFO: loaded from: classes.dex */
@@ -40,7 +41,7 @@ public final /* synthetic */ class e implements View.OnClickListener {
                         w0Var.a("PENALTY", "CONTINUE_BLOCKED remainingMs=" + BrowserActivity.t(browserActivity));
                         return;
                     }
-                    if (browserActivity.v.a()) {
+                    if (Restricciones.FIJAR_PANTALLA && browserActivity.v.a()) {
                         r0 r0Var2 = browserActivity.s;
                         if (r0Var2 == null) {
                             e2.r("protection");
@@ -103,6 +104,10 @@ public final /* synthetic */ class e implements View.OnClickListener {
                         throw null;
                     }
                     if (r0Var6.c.c.a() || browserActivity.F) {
+                        return;
+                    }
+                    if (!Restricciones.SALIDA_CON_CONTRASENA) {
+                        browserActivity.salirTrasEntrega();
                         return;
                     }
                     EditText editText2 = new EditText(browserActivity);

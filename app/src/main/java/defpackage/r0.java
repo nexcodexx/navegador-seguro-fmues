@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.provider.Settings;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
+import sv.edu.ues.fm.navegadorseguro.Restricciones;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
 /* JADX INFO: loaded from: classes.dex */
@@ -37,9 +38,15 @@ public final class r0 {
     public final void a(String str) {
         Object b3Var;
         this.g = true;
-        this.a.getWindow().addFlags(8192);
+        if (Restricciones.BLOQUEAR_CAPTURAS) {
+            this.a.getWindow().addFlags(8192);
+        }
         this.a.getWindow().addFlags(128);
         this.b.a("CONTROL", "KEEP_SCREEN_ON enabled reason=".concat(str));
+        if (!Restricciones.FIJAR_PANTALLA) {
+            this.b.a("PINNING", "SWITCHED_OFF reason=".concat(str));
+            return;
+        }
         DevicePolicyManager devicePolicyManager = (DevicePolicyManager) this.a.getSystemService(DevicePolicyManager.class);
         if (devicePolicyManager == null || !devicePolicyManager.isLockTaskPermitted(this.a.getPackageName())) {
             this.b.a("PINNING", "PERSONAL_DEVICE confirmation_required=true reason=".concat(str));
@@ -112,7 +119,7 @@ public final class r0 {
 
     public final void d() {
         Object b3Var;
-        if (!this.g || c() || this.f) {
+        if (!Restricciones.FIJAR_PANTALLA || !this.g || c() || this.f) {
             return;
         }
         this.f = true;
