@@ -1,15 +1,17 @@
-# Firma: NUNCA subir la llave ni sus contraseñas
+# Firma: NUNCA subir la llave oficial ni sus contraseñas
 *.jks
 *.keystore
 keystore.properties
+# Excepción: llave SOLO DE PRUEBA para el instalador de cada PR
+!app/prueba.jks
 
 # Rutas locales de cada PC
 local.properties
 
 # Compilación
 .gradle/
-build/
-app/build/
+/build/
+/app/build/
 *.apk
 *.aab
 *.idsig

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo para el instalador de prueba: distingue el ícono del de la app oficial. -->
+<resources>
+    <string name="app_name">Navegador Seguro PRUEBA</string>
+</resources>

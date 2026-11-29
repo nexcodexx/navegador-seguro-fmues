@@ -33,6 +33,14 @@ android {
                 keyPassword firmaProps['keyPassword']
             }
         }
+        // Llave SOLO DE PRUEBA (app/prueba.jks). No es la llave oficial y no sirve para
+        // actualizar la app de los alumnos: firma únicamente el instalador de prueba.
+        prueba {
+            storeFile file('prueba.jks')
+            storePassword 'prueba-fmues'
+            keyAlias 'prueba'
+            keyPassword 'prueba-fmues'
+        }
     }
 
     buildTypes {
@@ -41,6 +49,17 @@ android {
             if (firmaFile.exists()) {
                 signingConfig signingConfigs.release
             }
+        }
+        // Instalador de prueba de cada PR (lo compila GitHub Actions).
+        // Mismo código que release, pero con otro applicationId (…navegadorseguro2.prueba)
+        // y el nombre "Navegador Seguro PRUEBA": se instala al lado de la app oficial
+        // sin reemplazarla ni tocar sus datos.
+        prueba {
+            initWith release
+            applicationIdSuffix '.prueba'
+            versionNameSuffix '-prueba'
+            signingConfig signingConfigs.prueba
+            matchingFallbacks = ['release']
         }
     }
 
