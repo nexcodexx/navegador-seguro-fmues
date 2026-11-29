@@ -649,11 +649,14 @@ namespace NavegadorSeguroLicencias
 
         // ---------------------------------------------------------------- lógica
 
+        public static bool ModoPrueba;
+
         void Iniciar()
         {
             if (!Almacen.HayLlaves())
             {
-                if (!PrimeraVez()) { Close(); return; }
+                if (ModoPrueba) Almacen.CrearLlaves();
+                else if (!PrimeraVez()) { Close(); return; }
             }
             try
             {
@@ -887,11 +890,59 @@ namespace NavegadorSeguroLicencias
             // Android acepta las firmas hechas en Windows).
             if (args.Length == 2 && args[0] == "--autoprueba") return AutoPrueba(args[1]);
 
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += delegate(object s, System.Threading.ThreadExceptionEventArgs e) { MostrarError(e.Exception); };
+            AppDomain.CurrentDomain.UnhandledException += delegate(object s, UnhandledExceptionEventArgs e) { MostrarError(e.ExceptionObject as Exception); };
             try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Ventana());
+
+            if (args.Length == 2 && args[0] == "--prueba-ventana")
+            {
+                // Abre la ventana real, la deja 4 segundos y la cierra (lo usa GitHub Actions).
+                Directory.CreateDirectory(args[1]);
+                string res = Path.Combine(args[1], "ventana.txt");
+                try
+                {
+                    Ventana.ModoPrueba = true;
+                    Ventana v = new Ventana();
+                    Timer t = new Timer();
+                    t.Interval = 4000;
+                    t.Tick += delegate { t.Stop(); v.Close(); };
+                    v.Shown += delegate { t.Start(); };
+                    Application.Run(v);
+                    File.WriteAllText(res, "OK ventana abierta y cerrada");
+                    return 0;
+                }
+                catch (Exception ex)
+                {
+                    File.WriteAllText(res, "ERROR " + ex);
+                    return 1;
+                }
+            }
+
+            try
+            {
+                Application.Run(new Ventana());
+            }
+            catch (Exception ex)
+            {
+                MostrarError(ex);
+                return 1;
+            }
             return 0;
+        }
+
+        static void MostrarError(Exception ex)
+        {
+            string archivo = Path.Combine(Path.GetTempPath(), "GeneradorLicencias-error.txt");
+            try { File.WriteAllText(archivo, DateTime.Now + "\r\n" + ex); } catch { }
+            if (Ventana.ModoPrueba) Environment.Exit(1);
+            MessageBox.Show(
+                "El generador encontró un error y no pudo continuar.\n\n" +
+                (ex != null ? ex.GetType().Name + ": " + ex.Message : "Error desconocido") +
+                "\n\nDetalle guardado en:\n" + archivo,
+                "Generador de licencias", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         static int AutoPrueba(string carpeta)

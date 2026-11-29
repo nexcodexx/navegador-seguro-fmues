@@ -36,9 +36,20 @@ jobs:
 
       - name: Autoprueba (firma una licencia de prueba)
         shell: pwsh
+        timeout-minutes: 3
         run: |
           $p = Start-Process -FilePath salida\GeneradorLicencias.exe -ArgumentList '--autoprueba', "$PWD\autoprueba" -Wait -PassThru
           Get-Content autoprueba\resultado.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Prueba de la ventana (abre y cierra sola)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $p = Start-Process -FilePath salida\GeneradorLicencias.exe -ArgumentList '--prueba-ventana', "$PWD\autoprueba" -Wait -PassThru
+          if (Test-Path autoprueba\ventana.txt) { Get-Content autoprueba\ventana.txt } else { "sin resultado" }
+          $err = Join-Path $env:TEMP 'GeneradorLicencias-error.txt'
+          if (Test-Path $err) { Get-Content $err }
           if ($p.ExitCode -ne 0) { exit 1 }
 
       - uses: actions/upload-artifact@v4
