@@ -1852,6 +1852,11 @@ public final class BrowserActivity extends Activity {
                             nueva = s0Var3;
                             break;
                         case "/mod/quiz/startattempt.php":
+                            // Sin EXIGIR_CONFIG_SEB la app deja pedir el intento sin configuración;
+                            // Moodle puede rechazarlo (SEB requerido). La fase activa se marca
+                            // recién en attempt.php, para no quedar "en intento" sin estarlo.
+                            nueva = Restricciones.EXIGIR_CONFIG_SEB ? s0Var2 : s0Var4;
+                            break;
                         case "/mod/quiz/attempt.php":
                             nueva = s0Var2;
                             break;
