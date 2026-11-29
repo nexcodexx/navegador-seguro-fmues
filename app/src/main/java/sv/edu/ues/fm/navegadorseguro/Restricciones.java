@@ -1,5 +1,8 @@
 package sv.edu.ues.fm.navegadorseguro;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import java.net.URI;
 import java.util.Locale;
 
@@ -66,6 +69,13 @@ public final class Restricciones {
      */
     public static final boolean EXIGIR_CONFIG_SEB = false;
 
+    /**
+     * No deja que los enlaces abran otras apps (Play Store, correo, teléfono, WhatsApp...),
+     * por ejemplo los enlaces intent:// o market://. Apagado: se abre la app que corresponda.
+     * Los enlaces web (https) no dependen de este interruptor sino de SOLO_DOMINIO_CAMPUS.
+     */
+    public static final boolean BLOQUEAR_ENLACES_A_APPS = false;
+
     /** Pide la contraseña de salida de Moodle para salir después de entregar el examen. */
     public static final boolean SALIDA_CON_CONTRASENA = false;
 
@@ -84,6 +94,42 @@ public final class Restricciones {
             URI uri = new URI(url.trim());
             String scheme = uri.getScheme();
             return scheme != null && scheme.toLowerCase(Locale.ROOT).equals("https") && uri.getHost() != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Si BLOQUEAR_ENLACES_A_APPS está apagado, intenta abrir un enlace que no es web
+     * (intent:, market:, mailto:, tel:, whatsapp:...) en la app que corresponda.
+     * Devuelve true si se abrió.
+     */
+    public static boolean abrirEnOtraApp(Activity activity, String url) {
+        if (BLOQUEAR_ENLACES_A_APPS || url == null) {
+            return false;
+        }
+        String limpio = url.trim();
+        String lower = limpio.toLowerCase(Locale.ROOT);
+        // Enlaces web y esquemas internos del navegador: nunca se mandan a otra app.
+        if (lower.startsWith("http:") || lower.startsWith("https:") || lower.startsWith("javascript:")
+                || lower.startsWith("file:") || lower.startsWith("content:") || lower.startsWith("about:")
+                || lower.startsWith("data:") || lower.startsWith("blob:") || lower.isEmpty()) {
+            return false;
+        }
+        try {
+            Intent intent;
+            if (lower.startsWith("intent:")) {
+                intent = Intent.parseUri(limpio, Intent.URI_INTENT_SCHEME);
+                // Solo apps que aceptan enlaces desde el navegador; nunca un componente fijo.
+                intent.setComponent(null);
+                intent.setSelector(null);
+            } else {
+                intent = new Intent(Intent.ACTION_VIEW, Uri.parse(limpio));
+            }
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(intent);
+            return true;
         } catch (Exception e) {
             return false;
         }
