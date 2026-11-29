@@ -78,6 +78,9 @@ public final class LicenciaActivity extends Activity {
             }
         });
 
+        if (recibirCompartido(getIntent())) {
+            return;
+        }
         Licencia.Estado estado = Licencia.estado(this);
         boolean gestion = getIntent().getBooleanExtra(EXTRA_GESTION, false);
         if (estado.valida() && gestion) {
@@ -91,7 +94,7 @@ public final class LicenciaActivity extends Activity {
 
     private void mostrarPedirLicencia(String problema) {
         titulo.setText("Licencia de uso");
-        intro.setText("Para usar el Navegador Seguro, carga el archivo de licencia (.safelicense) que entregó tu institución.");
+        intro.setText("Para usar el Navegador Seguro activa la licencia que te enviaron.\n\nLo más fácil: abre el archivo de la licencia en WhatsApp o en el correo, toca Compartir y elige \"Navegador Seguro\". También puedes buscar el archivo o pegar su código aquí abajo.");
         botonArchivo.setText("Cargar archivo de licencia");
         botonPegar.setText("Pegar código de licencia");
         if (problema == null) {
@@ -125,8 +128,15 @@ public final class LicenciaActivity extends Activity {
     }
 
     private void continuar() {
+        if (getIntent().getBooleanExtra(EXTRA_GESTION, false)) {
+            // Abierta desde Ayuda: la pantalla de inicio sigue debajo.
+            finish();
+            return;
+        }
+        // Sin CLEAR_TOP: si la app ya estaba abierta (por ejemplo con un examen en curso),
+        // se trae al frente tal como estaba, sin cerrar nada.
         Intent i = new Intent(this, StartActivity.class);
-        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
         finish();
     }
@@ -184,15 +194,9 @@ public final class LicenciaActivity extends Activity {
         campo.setMaxLines(9);
         campo.setGravity(Gravity.TOP | Gravity.START);
         campo.setTextSize(13f);
-        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        if (cm != null && cm.hasPrimaryClip()) {
-            ClipData clip = cm.getPrimaryClip();
-            if (clip != null && clip.getItemCount() > 0) {
-                CharSequence t = clip.getItemAt(0).coerceToText(this);
-                if (t != null && t.toString().contains(Licencia.CABECERA)) {
-                    campo.setText(t);
-                }
-            }
+        String copiado = licenciaEnPortapapeles();
+        if (copiado != null) {
+            campo.setText(copiado);
         }
         LinearLayout marco = new LinearLayout(this);
         int p = (int) (20 * getResources().getDisplayMetrics().density);
@@ -205,6 +209,86 @@ public final class LicenciaActivity extends Activity {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Activar", (d, w) -> activar(campo.getText().toString()))
                 .show();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        recibirCompartido(intent);
+    }
+
+    /**
+     * Licencia recibida desde otra app: "Compartir → Navegador Seguro" (archivo o texto)
+     * o "Abrir con". Devuelve true si el intent traía una licencia.
+     */
+    private boolean recibirCompartido(Intent intent) {
+        if (intent == null || intent.getAction() == null) {
+            return false;
+        }
+        String accion = intent.getAction();
+        try {
+            if (Intent.ACTION_SEND.equals(accion)) {
+                @SuppressWarnings("deprecation")
+                Uri archivo = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (archivo != null) {
+                    activar(leer(archivo));
+                    return true;
+                }
+                CharSequence texto = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+                if (texto != null) {
+                    activar(texto.toString());
+                    return true;
+                }
+            } else if (Intent.ACTION_VIEW.equals(accion) && intent.getData() != null) {
+                activar(leer(intent.getData()));
+                return true;
+            }
+        } catch (Exception e) {
+            mostrarPedirLicencia(null);
+            mostrarError("No se pudo leer la licencia", "Vuelve a compartir el archivo .safelicense o usa \"Pegar código de licencia\".");
+            return true;
+        }
+        return false;
+    }
+
+    private boolean portapapelesRevisado;
+
+    @Override
+    public void onWindowFocusChanged(boolean conFoco) {
+        super.onWindowFocusChanged(conFoco);
+        // El portapapeles solo se puede leer con la ventana enfocada (Android 10+).
+        if (!conFoco || activada || portapapelesRevisado) {
+            return;
+        }
+        portapapelesRevisado = true;
+        String copiado = licenciaEnPortapapeles();
+        if (copiado == null) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Licencia encontrada")
+                .setMessage("Copiaste un código de licencia del Navegador Seguro. ¿Quieres activarlo?")
+                .setNegativeButton("No", null)
+                .setPositiveButton("Activar", (d, w) -> activar(copiado))
+                .show();
+    }
+
+    private String licenciaEnPortapapeles() {
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (cm == null || !cm.hasPrimaryClip()) {
+                return null;
+            }
+            ClipData clip = cm.getPrimaryClip();
+            if (clip == null || clip.getItemCount() == 0) {
+                return null;
+            }
+            CharSequence t = clip.getItemAt(0).coerceToText(this);
+            return t != null && t.toString().contains(Licencia.CABECERA) ? t.toString() : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private void activar(String texto) {
