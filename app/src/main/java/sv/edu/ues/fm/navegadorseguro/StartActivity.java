@@ -133,6 +133,15 @@ public final class StartActivity extends Activity {
     @Override // android.app.Activity
     public final void onResume() {
         super.onResume();
+        // Licencia: sin licencia válida se abre la pantalla de activación. Un examen que
+        // quedó a medias siempre se puede recuperar, aunque la licencia haya vencido.
+        u0 recuperacion = this.a;
+        if (!Licencia.puedeEntrar(this, recuperacion != null && recuperacion.b() != null)) {
+            startActivity(new android.content.Intent(this, LicenciaActivity.class));
+            finish();
+            return;
+        }
+        avisarVencimientoCercano();
         a();
         q2 q2Var = this.b;
         if (q2Var != null) {
@@ -140,6 +149,24 @@ public final class StartActivity extends Activity {
         } else {
             e2.r("network");
             throw null;
+        }
+    }
+
+    private boolean avisoVencimientoMostrado;
+
+    /** Avisa una vez por apertura si la licencia vence en 15 días o menos. */
+    private void avisarVencimientoCercano() {
+        if (avisoVencimientoMostrado || !Licencia.EXIGIR_LICENCIA) {
+            return;
+        }
+        Licencia.Estado estado = Licencia.estado(this);
+        if (!estado.valida() || estado.datos.vence == null) {
+            return;
+        }
+        long dias = (estado.datos.vence.getTime() - System.currentTimeMillis()) / 86400000L;
+        if (dias <= 15) {
+            avisoVencimientoMostrado = true;
+            android.widget.Toast.makeText(this, dias <= 0 ? "La licencia vence hoy. Solicita la renovación." : "La licencia vence en " + dias + (dias == 1 ? " día" : " días") + ". Solicita la renovación.", android.widget.Toast.LENGTH_LONG).show();
         }
     }
 }

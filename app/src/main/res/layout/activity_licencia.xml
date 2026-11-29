@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de activación con licencia. Mismo estilo que activity_start.xml. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/licenseRoot"
+    android:background="#f3f5f8"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="20dp"
+            android:layout_weight="1"/>
+        <View
+            android:layout_gravity="center_horizontal"
+            android:background="@color/fmues_red"
+            android:layout_width="44dp"
+            android:layout_height="3dp"/>
+        <ImageView
+            android:layout_gravity="center_horizontal"
+            android:layout_width="72dp"
+            android:layout_height="91dp"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/ues_escudo"
+            android:scaleType="fitCenter"
+            android:contentDescription="Escudo de la Universidad de El Salvador"/>
+        <TextView
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/fmues_blue"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="UNIVERSIDAD DE EL SALVADOR"
+            android:letterSpacing="0.06"/>
+        <TextView
+            android:textSize="16sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Facultad de Medicina"/>
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="24dp"/>
+        <LinearLayout
+            android:orientation="vertical"
+            android:background="@drawable/institution_card"
+            android:padding="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/fmues_red"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ACTIVACIÓN"
+                android:letterSpacing="0.08"/>
+            <TextView
+                android:id="@+id/txtLicenseTitle"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/fmues_blue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Licencia de uso"/>
+            <TextView
+                android:id="@+id/txtLicenseIntro"
+                android:textSize="15sp"
+                android:textColor="@color/text_secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="3dp"
+                android:text="Para usar el Navegador Seguro, carga el archivo de licencia (.safelicense) que entregó tu institución."/>
+
+            <!-- Aviso de estado: error (rojo) o licencia activa (verde). -->
+            <LinearLayout
+                android:id="@+id/licenseStatusBox"
+                android:orientation="vertical"
+                android:background="@drawable/license_status_error"
+                android:padding="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/txtLicenseStatusTitle"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fmues_red"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/txtLicenseStatusBody"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLoadLicenseFile"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:background="@drawable/button_primary"
+                android:padding="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:minHeight="56dp"
+                android:text="Cargar archivo de licencia"
+                android:textAllCaps="false"/>
+            <Button
+                android:id="@+id/btnPasteLicense"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/fmues_blue"
+                android:background="@drawable/button_secondary"
+                android:padding="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="52dp"
+                android:text="Pegar código de licencia"
+                android:textAllCaps="false"/>
+        </LinearLayout>
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="20dp"
+            android:layout_weight="1"/>
+        <TextView
+            android:id="@+id/txtLicenseHelp"
+            android:textSize="13sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:text="¿No tienes licencia? Solicítala al responsable de evaluaciones de tu institución."/>
+        <TextView
+            android:id="@+id/txtLicenseBuild"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Versión 12.0"/>
+    </LinearLayout>
+</ScrollView>

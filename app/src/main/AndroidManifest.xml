@@ -23,6 +23,10 @@
             android:lockTaskMode="if_whitelisted"
             android:enableOnBackInvokedCallback="true"/>
         <activity
+            android:name="sv.edu.ues.fm.navegadorseguro.LicenciaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
             android:name="sv.edu.ues.fm.navegadorseguro.StartActivity"
             android:exported="true">
             <intent-filter>
