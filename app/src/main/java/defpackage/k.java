@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
 import sv.edu.ues.fm.navegadorseguro.StartActivity;
 
@@ -196,6 +197,7 @@ public final /* synthetic */ class k implements DialogInterface.OnClickListener 
                 int i5 = StartActivity.f;
                 TextView textView2 = new TextView(startActivity);
                 SharedPreferences sharedPreferences = startActivity.getSharedPreferences("navigation_audit_alpha10", 0);
+                Bitacora.limpiar(sharedPreferences);
                 new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
                 String string3 = sharedPreferences.getString("log", "Sin eventos todavía.");
                 textView2.setText(string3 != null ? string3 : "");

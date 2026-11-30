@@ -4,6 +4,7 @@ import android.widget.Toast;
 import java.io.Serializable;
 import java.net.URI;
 import java.util.Set;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
 import sv.edu.ues.fm.navegadorseguro.Restricciones;
 
@@ -32,10 +33,14 @@ public final /* synthetic */ class u implements k1, Serializable {
             throw null;
         }
         if (Restricciones.abrirEnOtraApp(browserActivity, str)) {
-            w0Var.b("EXTERNAL_APP", e2.h(str));
+            if (Bitacora.registrar(str)) {
+                w0Var.b("EXTERNAL_APP", e2.h(str));
+            }
             return w3.a;
         }
-        w0Var.b("BLOCKED", e2.h(str));
+        if (Bitacora.registrar(str)) {
+            w0Var.b("BLOCKED", e2.h(str));
+        }
         Set set = o2.a;
         try {
             b3Var = new URI(str).getHost();
