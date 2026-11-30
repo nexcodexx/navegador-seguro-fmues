@@ -12,8 +12,9 @@ import java.util.Locale;
  * true  = la restricción está activa (como en la versión 12.0 repartida).
  * false = la restricción está apagada.
  *
- * PR #2 ("navegador limpio") deja TODAS en false. El código de cada restricción sigue en
- * su lugar; solo se salta cuando su interruptor está apagado.
+ * Se activan de a una, un PR por restricción, partiendo del PR #2 (todas en false):
+ *   PR #3: SALIDA_CON_CONTRASENA.
+ * Con TODAS en true el comportamiento es el de la 12.0 repartida.
  *
  * Lo que NO depende de estos interruptores (y por lo tanto sigue funcionando siempre):
  * - Integración Moodle/SEB: detección de config.php, descarga del .seb, Config Key,
@@ -22,7 +23,7 @@ import java.util.Locale;
  * - "Recuperar examen", monitor de conexión, bitácora técnica y diagnóstico.
  * - Descargas bloqueadas (salvo el .seb) y diálogos de contraseña protegidos contra capturas.
  *
- * Esta versión con todo apagado es solo para pruebas: NO se reparte a los alumnos.
+ * Para pruebas internas se pueden apagar; la versión que se reparte las lleva encendidas.
  */
 public final class Restricciones {
 
@@ -77,7 +78,7 @@ public final class Restricciones {
     public static final boolean BLOQUEAR_ENLACES_A_APPS = false;
 
     /** Pide la contraseña de salida de Moodle para salir después de entregar el examen. */
-    public static final boolean SALIDA_CON_CONTRASENA = false;
+    public static final boolean SALIDA_CON_CONTRASENA = true;
 
     private Restricciones() {
     }
