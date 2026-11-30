@@ -12,8 +12,8 @@ import java.util.Locale;
  * true  = la restricción está activa (como en la versión 12.0 repartida).
  * false = la restricción está apagada.
  *
- * PR #2 ("navegador limpio") deja TODAS en false. El código de cada restricción sigue en
- * su lugar; solo se salta cuando su interruptor está apagado.
+ * PR #3 (versión para exámenes): TODAS en true, igual que la 12.0 repartida.
+ * PR #2 ("navegador limpio") las tenía todas en false, solo para pruebas.
  *
  * Lo que NO depende de estos interruptores (y por lo tanto sigue funcionando siempre):
  * - Integración Moodle/SEB: detección de config.php, descarga del .seb, Config Key,
@@ -22,7 +22,7 @@ import java.util.Locale;
  * - "Recuperar examen", monitor de conexión, bitácora técnica y diagnóstico.
  * - Descargas bloqueadas (salvo el .seb) y diálogos de contraseña protegidos contra capturas.
  *
- * Esta versión con todo apagado es solo para pruebas: NO se reparte a los alumnos.
+ * Para pruebas internas se pueden apagar; la versión que se reparte las lleva encendidas.
  */
 public final class Restricciones {
 
@@ -31,34 +31,34 @@ public final class Restricciones {
      * "Para continuar el examen, activa la fijación de pantalla" y el registro de
      * "salidas forzadas" cuando el alumno quita la fijación.
      */
-    public static final boolean FIJAR_PANTALLA = false;
+    public static final boolean FIJAR_PANTALLA = true;
 
     /** Bloquea capturas y grabación de pantalla (FLAG_SECURE) durante el intento. */
-    public static final boolean BLOQUEAR_CAPTURAS = false;
+    public static final boolean BLOQUEAR_CAPTURAS = true;
 
     /**
      * Cuenta como incidencia salir de la app o mandarla al fondo durante el intento,
      * y muestra el aviso rojo de incidencia.
      */
-    public static final boolean INCIDENCIAS = false;
+    public static final boolean INCIDENCIAS = true;
 
     /** Espera obligatoria tras cada incidencia (30 s, 30 s, 1 min, 2 min, 5 min...). */
-    public static final boolean PENALIZACIONES = false;
+    public static final boolean PENALIZACIONES = true;
 
     /** Alarma sonora (3 pitidos) al volver a la app tras quitar la fijación. */
-    public static final boolean ALARMA = false;
+    public static final boolean ALARMA = true;
 
     /** Botón Atrás bloqueado durante el intento. */
-    public static final boolean BLOQUEAR_ATRAS = false;
+    public static final boolean BLOQUEAR_ATRAS = true;
 
     /**
      * Solo deja abrir https://campus.ues.edu.sv. Apagado: permite cualquier sitio https
      * (http sigue sin funcionar porque la app no permite tráfico sin cifrar).
      */
-    public static final boolean SOLO_DOMINIO_CAMPUS = false;
+    public static final boolean SOLO_DOMINIO_CAMPUS = true;
 
     /** Desactiva la pulsación larga en la página (seleccionar y copiar texto). */
-    public static final boolean BLOQUEAR_COPIAR = false;
+    public static final boolean BLOQUEAR_COPIAR = true;
 
     /**
      * No deja abrir el intento (startattempt/attempt/processattempt/summary) hasta que se
@@ -67,17 +67,17 @@ public final class Restricciones {
      * Apagado: el intento se abre aunque no se haya cargado la configuración. Si el
      * cuestionario exige SEB en Moodle, Moodle sigue pidiendo su validación: eso no cambia.
      */
-    public static final boolean EXIGIR_CONFIG_SEB = false;
+    public static final boolean EXIGIR_CONFIG_SEB = true;
 
     /**
      * No deja que los enlaces abran otras apps (Play Store, correo, teléfono, WhatsApp...),
      * por ejemplo los enlaces intent:// o market://. Apagado: se abre la app que corresponda.
      * Los enlaces web (https) no dependen de este interruptor sino de SOLO_DOMINIO_CAMPUS.
      */
-    public static final boolean BLOQUEAR_ENLACES_A_APPS = false;
+    public static final boolean BLOQUEAR_ENLACES_A_APPS = true;
 
     /** Pide la contraseña de salida de Moodle para salir después de entregar el examen. */
-    public static final boolean SALIDA_CON_CONTRASENA = false;
+    public static final boolean SALIDA_CON_CONTRASENA = true;
 
     private Restricciones() {
     }
