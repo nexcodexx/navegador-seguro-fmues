@@ -82,63 +82,23 @@ public abstract class m3 extends u3 {
         return x(str, str2, 0, z) >= 0;
     }
 
+    /**
+     * indexOf de Kotlin (StringsKt.indexOf). La versión descompilada no tenía el "break" al
+     * llegar al final del rango: si el texto no aparecía, el bucle no terminaba nunca (se
+     * colgaba al leer la configuración SEB, en la búsqueda de "<!ENTITY"). Reescrita con la
+     * misma semántica: primera posición >= i donde aparece str, o -1.
+     */
     public static final int x(CharSequence charSequence, String str, int i, boolean z) {
-        String str2;
-        boolean z2;
-        boolean zRegionMatches;
         str.getClass();
         if (!z && (charSequence instanceof String)) {
             return ((String) charSequence).indexOf(str, i);
         }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
-        }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
-        }
-        d2 d2Var = new d2(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = d2Var.b;
-        if (z3) {
-            if (i <= i2) {
-                int i3 = i;
-                while (true) {
-                    String str3 = (String) charSequence;
-                    int length3 = str.length();
-                    if (z) {
-                        str2 = str;
-                        z2 = z;
-                        zRegionMatches = str2.regionMatches(z2, 0, str3, i3, length3);
-                    } else {
-                        zRegionMatches = str.regionMatches(0, str3, i3, length3);
-                        str2 = str;
-                        z2 = z;
-                    }
-                    if (zRegionMatches) {
-                        return i3;
-                    }
-                    if (i3 != i2) {
-                        i3++;
-                        str = str2;
-                        z = z2;
-                    }
-                }
-            }
-        } else if (i <= i2) {
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i4 = 0; i4 < length4; i4++) {
-                        if (e2.g(str.charAt(i4), charSequence.charAt(i + i4), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i != i2) {
-                    i++;
-                }
+        String texto = charSequence.toString();
+        int desde = Math.max(i, 0);
+        int ultimo = texto.length() - str.length();
+        for (int k = desde; k <= ultimo; k++) {
+            if (texto.regionMatches(z, k, str, 0, str.length())) {
+                return k;
             }
         }
         return -1;
