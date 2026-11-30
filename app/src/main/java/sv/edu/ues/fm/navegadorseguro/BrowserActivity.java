@@ -544,7 +544,9 @@ public final class BrowserActivity extends Activity {
         }
         boolean z = r0Var.e.b;
         boolean z2 = false;
-        if (r0Var.g) {
+        // Sin FIJAR_PANTALLA no se vigila la fijación: si el alumno fija y suelta la
+        // pantalla por su cuenta, no cuenta como salida forzada ni pide al docente.
+        if (r0Var.g && Restricciones.FIJAR_PANTALLA) {
             u2 u2Var = r0Var.e;
             boolean z3 = true;
             if (r0Var.c()) {
