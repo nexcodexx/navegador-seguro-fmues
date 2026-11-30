@@ -128,11 +128,15 @@ public final class Licencia {
         }
         long ahora = System.currentTimeMillis();
         long ultima = prefs.getLong(CLAVE_ULTIMA_HORA, 0L);
-        if (ultima > 0 && ahora < ultima - TOLERANCIA_RELOJ_MS) {
-            return new Estado(null, "La fecha del teléfono está atrasada. Activa \"Fecha y hora automáticas\" en los ajustes y vuelve a intentarlo.");
-        }
         try {
             Datos datos = verificar(texto);
+            if (datos.vence == null) {
+                // Licencia sin vencimiento: queda activada para siempre, sin revisar el reloj.
+                return new Estado(datos, null);
+            }
+            if (ultima > 0 && ahora < ultima - TOLERANCIA_RELOJ_MS) {
+                return new Estado(null, "La fecha del teléfono está atrasada. Activa \"Fecha y hora automáticas\" en los ajustes y vuelve a intentarlo.");
+            }
             if (datos.vencida(ahora)) {
                 return new Estado(null, "La licencia venció el " + datos.venceTexto() + ". Solicita una renovación.");
             }

@@ -141,7 +141,6 @@ public final class StartActivity extends Activity {
             finish();
             return;
         }
-        avisarVencimientoCercano();
         a();
         q2 q2Var = this.b;
         if (q2Var != null) {
@@ -152,21 +151,4 @@ public final class StartActivity extends Activity {
         }
     }
 
-    private boolean avisoVencimientoMostrado;
-
-    /** Avisa una vez por apertura si la licencia vence en 15 días o menos. */
-    private void avisarVencimientoCercano() {
-        if (avisoVencimientoMostrado || !Licencia.EXIGIR_LICENCIA) {
-            return;
-        }
-        Licencia.Estado estado = Licencia.estado(this);
-        if (!estado.valida() || estado.datos.vence == null) {
-            return;
-        }
-        long dias = (estado.datos.vence.getTime() - System.currentTimeMillis()) / 86400000L;
-        if (dias <= 15) {
-            avisoVencimientoMostrado = true;
-            android.widget.Toast.makeText(this, dias <= 0 ? "La licencia vence hoy. Solicita la renovación." : "La licencia vence en " + dias + (dias == 1 ? " día" : " días") + ". Solicita la renovación.", android.widget.Toast.LENGTH_LONG).show();
-        }
-    }
 }
