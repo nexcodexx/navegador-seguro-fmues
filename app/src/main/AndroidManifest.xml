@@ -23,6 +23,42 @@
             android:lockTaskMode="if_whitelisted"
             android:enableOnBackInvokedCallback="true"/>
         <activity
+            android:name="sv.edu.ues.fm.navegadorseguro.LicenciaActivity"
+            android:exported="true"
+            android:label="Activar Navegador Seguro"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize">
+            <!-- "Compartir → Navegador Seguro" desde WhatsApp, correo o Archivos: el
+                 archivo .safelicense llega como application/octet-stream o similar. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+            <!-- "Abrir con" desde administradores de archivos que conservan la extensión. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:host="*"/>
+                <data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.safelicense"/>
+                <data android:pathPattern=".*\\..*\\.safelicense"/>
+            </intent-filter>
+        </activity>
+        <activity
             android:name="sv.edu.ues.fm.navegadorseguro.StartActivity"
             android:exported="true">
             <intent-filter>

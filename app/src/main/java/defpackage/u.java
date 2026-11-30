@@ -4,7 +4,9 @@ import android.widget.Toast;
 import java.io.Serializable;
 import java.net.URI;
 import java.util.Set;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
+import sv.edu.ues.fm.navegadorseguro.Restricciones;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
 /* JADX INFO: loaded from: classes.dex */
@@ -30,7 +32,15 @@ public final /* synthetic */ class u implements k1, Serializable {
             e2.r("auditLog");
             throw null;
         }
-        w0Var.b("BLOCKED", e2.h(str));
+        if (Restricciones.abrirEnOtraApp(browserActivity, str)) {
+            if (Bitacora.registrar(str)) {
+                w0Var.b("EXTERNAL_APP", e2.h(str));
+            }
+            return w3.a;
+        }
+        if (Bitacora.registrar(str)) {
+            w0Var.b("BLOCKED", e2.h(str));
+        }
         Set set = o2.a;
         try {
             b3Var = new URI(str).getHost();

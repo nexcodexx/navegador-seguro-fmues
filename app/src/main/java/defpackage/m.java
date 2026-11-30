@@ -2,6 +2,7 @@ package defpackage;
 
 import android.webkit.DownloadListener;
 import android.widget.Toast;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
@@ -30,7 +31,9 @@ public final /* synthetic */ class m implements DownloadListener {
             e2.r("auditLog");
             throw null;
         }
-        w0Var.b("DOWNLOAD", e2.h(str));
+        if (Bitacora.registrar(str)) {
+            w0Var.b("DOWNLOAD", e2.h(str));
+        }
         Toast.makeText(browserActivity, "Las descargas están bloqueadas en esta versión segura.", 1).show();
     }
 }

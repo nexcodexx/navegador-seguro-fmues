@@ -133,6 +133,14 @@ public final class StartActivity extends Activity {
     @Override // android.app.Activity
     public final void onResume() {
         super.onResume();
+        // Licencia: sin licencia válida se abre la pantalla de activación. Un examen que
+        // quedó a medias siempre se puede recuperar, aunque la licencia haya vencido.
+        u0 recuperacion = this.a;
+        if (!Licencia.puedeEntrar(this, recuperacion != null && recuperacion.b() != null)) {
+            startActivity(new android.content.Intent(this, LicenciaActivity.class));
+            finish();
+            return;
+        }
         a();
         q2 q2Var = this.b;
         if (q2Var != null) {
@@ -142,4 +150,5 @@ public final class StartActivity extends Activity {
             throw null;
         }
     }
+
 }

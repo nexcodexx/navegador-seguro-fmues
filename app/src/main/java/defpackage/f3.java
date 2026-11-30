@@ -9,6 +9,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
+import sv.edu.ues.fm.navegadorseguro.Restricciones;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
 /* JADX INFO: loaded from: classes.dex */
@@ -39,7 +40,7 @@ public final class f3 extends WebViewClient {
         if (((Boolean) this.e.a(str)).booleanValue()) {
             return true;
         }
-        if (o2.a(str)) {
+        if (Restricciones.navegacionPermitida(str)) {
             return false;
         }
         this.a.a(str);
@@ -47,6 +48,9 @@ public final class f3 extends WebViewClient {
     }
 
     public final boolean b(String str) {
+        if (!Restricciones.EXIGIR_CONFIG_SEB) {
+            return false;
+        }
         Uri uri = Uri.parse(str);
         return u3.v(uri.getHost(), "campus.ues.edu.sv") && e2.p("/mod/quiz/startattempt.php", "/mod/quiz/attempt.php", "/mod/quiz/processattempt.php", "/mod/quiz/summary.php").contains(uri.getPath()) && !((Boolean) this.f.b()).booleanValue();
     }
@@ -72,7 +76,7 @@ public final class f3 extends WebViewClient {
         webView.getClass();
         str.getClass();
         super.onPageStarted(webView, str, bitmap);
-        if (!o2.a(str)) {
+        if (!Restricciones.navegacionPermitida(str)) {
             webView.stopLoading();
             this.a.a(str);
         } else if (b(str)) {

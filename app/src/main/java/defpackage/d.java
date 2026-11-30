@@ -12,6 +12,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
@@ -76,7 +77,9 @@ public final /* synthetic */ class d implements k1 {
                     e2.r("auditLog");
                     throw null;
                 }
-                w0Var.b("START", e2.h(str3));
+                if (Bitacora.registrar(str3)) {
+                    w0Var.b("START", e2.h(str3));
+                }
                 browserActivity3.C(str3);
                 browserActivity3.z(str3);
                 browserActivity3.q(str3, "START");
@@ -115,7 +118,9 @@ public final /* synthetic */ class d implements k1 {
                     e2.r("auditLog");
                     throw null;
                 }
-                w0Var2.b("FINISH", e2.h(str4));
+                if (Bitacora.registrar(str4)) {
+                    w0Var2.b("FINISH", e2.h(str4));
+                }
                 browserActivity4.C(str4);
                 browserActivity4.q(str4, "FINISH");
                 browserActivity4.j(str4, "FINISH");
@@ -272,7 +277,9 @@ public final /* synthetic */ class d implements k1 {
                 str10.getClass();
                 w0 w0Var3 = browserActivity5.r;
                 if (w0Var3 != null) {
-                    w0Var3.b("SSL", e2.h(str10));
+                    if (Bitacora.registrar(str10)) {
+                        w0Var3.b("SSL", e2.h(str10));
+                    }
                     return w3.a;
                 }
                 e2.r("auditLog");

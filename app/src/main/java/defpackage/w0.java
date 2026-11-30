@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+import sv.edu.ues.fm.navegadorseguro.Bitacora;
 import sv.edu.ues.fm.navegadorseguro.BrowserActivity;
 
 /* JADX INFO: compiled from: r8-map-id-9cc6501c2dbfc7b43b300bb663b43ddb7db4145d8581b9804754d0ff2c2fa178 */
@@ -15,6 +16,7 @@ public final class w0 {
 
     public w0(BrowserActivity browserActivity) {
         this.a = browserActivity.getSharedPreferences("navigation_audit_alpha10", 0);
+        Bitacora.limpiar((SharedPreferences) this.a);
         this.b = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
     }
 

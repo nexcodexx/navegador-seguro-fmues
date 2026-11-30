@@ -195,7 +195,7 @@ public final class BrowserActivity extends Activity {
         if (z) {
             TextView textView = this.i;
             if (textView != null) {
-                textView.setText("Entrega finalizada. Usa la contraseña de Moodle para salir.");
+                textView.setText(Restricciones.SALIDA_CON_CONTRASENA ? "Entrega finalizada. Usa la contraseña de Moodle para salir." : "Entrega finalizada.");
             } else {
                 e2.r("completionMessageText");
                 throw null;
@@ -443,7 +443,7 @@ public final class BrowserActivity extends Activity {
                 e2.r("protection");
                 throw null;
             }
-            if (r0Var.c()) {
+            if (!Restricciones.FIJAR_PANTALLA || r0Var.c()) {
                 z = false;
             } else {
                 z = true;
@@ -544,7 +544,9 @@ public final class BrowserActivity extends Activity {
         }
         boolean z = r0Var.e.b;
         boolean z2 = false;
-        if (r0Var.g) {
+        // Sin FIJAR_PANTALLA no se vigila la fijación: si el alumno fija y suelta la
+        // pantalla por su cuenta, no cuenta como salida forzada ni pide al docente.
+        if (r0Var.g && Restricciones.FIJAR_PANTALLA) {
             u2 u2Var = r0Var.e;
             boolean z3 = true;
             if (r0Var.c()) {
@@ -672,6 +674,9 @@ public final class BrowserActivity extends Activity {
         }
         r0Var6.h = false;
         r0Var6.d.edit().putBoolean("sound", false).apply();
+        if (!Restricciones.ALARMA) {
+            return;
+        }
         try {
             x1 x1Var = this.d;
             if (x1Var == null) {
@@ -813,7 +818,7 @@ public final class BrowserActivity extends Activity {
                 e2.r("protection");
                 throw null;
             }
-            str = (r0Var2.c() || !this.v.a()) ? "Continuar" : "Fijar pantalla y continuar";
+            str = (!Restricciones.FIJAR_PANTALLA || r0Var2.c() || !this.v.a()) ? "Continuar" : "Fijar pantalla y continuar";
         }
         button3.setText(str);
     }
@@ -871,7 +876,7 @@ public final class BrowserActivity extends Activity {
             Toast.makeText(this, "Pulsa Continuar examen para cerrar el aviso de incidencia.", 0).show();
             return;
         }
-        if (u0Var.a()) {
+        if (Restricciones.BLOQUEAR_ATRAS && u0Var.a()) {
             w0 w0Var2 = this.r;
             if (w0Var2 == null) {
                 e2.r("auditLog");
@@ -1207,9 +1212,11 @@ public final class BrowserActivity extends Activity {
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(webView2, false);
-        webView2.setLongClickable(false);
-        webView2.setOnLongClickListener(new g3());
-        webView2.setHapticFeedbackEnabled(false);
+        if (Restricciones.BLOQUEAR_COPIAR) {
+            webView2.setLongClickable(false);
+            webView2.setOnLongClickListener(new g3());
+            webView2.setHapticFeedbackEnabled(false);
+        }
         webView2.setDownloadListener(new h3());
         WebView webView3 = this.a;
         if (webView3 == null) {
@@ -1847,6 +1854,11 @@ public final class BrowserActivity extends Activity {
                             nueva = s0Var3;
                             break;
                         case "/mod/quiz/startattempt.php":
+                            // Sin EXIGIR_CONFIG_SEB la app deja pedir el intento sin configuración;
+                            // Moodle puede rechazarlo (SEB requerido). La fase activa se marca
+                            // recién en attempt.php, para no quedar "en intento" sin estarlo.
+                            nueva = Restricciones.EXIGIR_CONFIG_SEB ? s0Var2 : s0Var4;
+                            break;
                         case "/mod/quiz/attempt.php":
                             nueva = s0Var2;
                             break;
@@ -2077,6 +2089,13 @@ public final class BrowserActivity extends Activity {
             p();
             return;
         }
+        if (!Restricciones.INCIDENCIAS) {
+            w0 w0Var0 = this.r;
+            if (w0Var0 != null) {
+                w0Var0.a("INFO", "INCIDENT_SWITCHED_OFF kind=" + str + " source=" + str2);
+            }
+            return;
+        }
         if (e2.p("APP_LEAVE", "APP_BACKGROUND").contains(str) && (this.T || this.U || !((PowerManager) getSystemService(PowerManager.class)).isInteractive() || ((KeyguardManager) getSystemService(KeyguardManager.class)).isKeyguardLocked())) {
             w0 w0Var = this.r;
             if (w0Var != null) {
@@ -2092,7 +2111,9 @@ public final class BrowserActivity extends Activity {
                 return;
             }
             u2 u2Var = r0Var.e;
-            if (u2Var.b || !u2Var.a) {
+            // Con fijación activa, solo cuenta si la fijación estaba confirmada (comportamiento
+            // original). Sin fijación no hay confirmación que esperar.
+            if (Restricciones.FIJAR_PANTALLA && (u2Var.b || !u2Var.a)) {
                 return;
             }
         }
@@ -2290,6 +2311,9 @@ public final class BrowserActivity extends Activity {
                 j = i2 == 4 ? 120000L : 300000L;
             }
             long j2 = (!e2.a(str, "PINNING_DISABLED") || i2 <= 0 || j >= 30000) ? j : 30000L;
+            if (!Restricciones.PENALIZACIONES) {
+                j2 = 0L;
+            }
             this.L = j2 > 0 ? SystemClock.elapsedRealtime() + j2 : 0L;
             this.D = -1L;
             w0 w0Var = this.r;
@@ -2306,6 +2330,48 @@ public final class BrowserActivity extends Activity {
             r(Long.valueOf(j2));
         }
         v("SHOW");
+    }
+
+    /**
+     * Salida después de entregar el examen cuando Restricciones.SALIDA_CON_CONTRASENA está
+     * apagada. Hace los mismos pasos que la salida con contraseña (q, caso 0), sin pedirla.
+     */
+    public final void salirTrasEntrega() {
+        if (((s0) this.v.a) != s0.e) {
+            return;
+        }
+        w0 w0Var = this.r;
+        if (w0Var == null) {
+            e2.r("auditLog");
+            throw null;
+        }
+        w0Var.a("COMPLETION", "EXIT_AUTHORIZED method=NO_PASSWORD_SWITCH");
+        this.E = true;
+        this.H = false;
+        b("COMPLETED_EXIT");
+        c("COMPLETED_EXIT", true);
+        this.O.removeCallbacks(this.Z);
+        x1 x1Var = this.d;
+        if (x1Var == null) {
+            e2.r("incidentAlarm");
+            throw null;
+        }
+        x1Var.b();
+        r0 r0Var = this.s;
+        if (r0Var == null) {
+            e2.r("protection");
+            throw null;
+        }
+        r0Var.b("COMPLETED_EXIT");
+        e("COMPLETED_EXIT");
+        j0 j0Var = this.b;
+        if (j0Var == null) {
+            e2.r("completionDetector");
+            throw null;
+        }
+        j0Var.e++;
+        j0Var.d.edit().clear().commit();
+        finishAffinity();
     }
 
     public final void z(String str) {

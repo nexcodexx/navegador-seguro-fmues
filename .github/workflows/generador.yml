@@ -1,0 +1,87 @@
+name: Generador de licencias (Windows)
+
+# Compila GeneradorLicencias.exe y comprueba que la app Android acepta sus firmas.
+# El .exe queda en la pestaña Actions → esta ejecución → Artifacts.
+# La llave privada NUNCA está aquí: el .exe la crea en la PC del administrador.
+
+on:
+  pull_request:
+    paths:
+      - 'herramientas/generador-licencias/**'
+      - 'app/src/main/java/sv/edu/ues/fm/navegadorseguro/Licencia.java'
+      - '.github/workflows/generador.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'herramientas/generador-licencias/**'
+  workflow_dispatch:
+
+jobs:
+  compilar-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar con .NET Framework 4.x
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          New-Item -ItemType Directory -Force salida | Out-Null
+          & $csc /nologo /codepage:65001 /optimize+ /target:winexe `
+            /win32icon:herramientas\generador-licencias\icono.ico `
+            /out:salida\GeneradorLicencias.exe `
+            /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Security.dll `
+            herramientas\generador-licencias\GeneradorLicencias.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Autoprueba (firma una licencia de prueba)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $p = Start-Process -FilePath salida\GeneradorLicencias.exe -ArgumentList '--autoprueba', "$PWD\autoprueba" -Wait -PassThru
+          Get-Content autoprueba\resultado.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Prueba de la ventana (abre y cierra sola)
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $p = Start-Process -FilePath salida\GeneradorLicencias.exe -ArgumentList '--prueba-ventana', "$PWD\autoprueba" -Wait -PassThru
+          if (Test-Path autoprueba\ventana.txt) { Get-Content autoprueba\ventana.txt } else { "sin resultado" }
+          $err = Join-Path $env:TEMP 'GeneradorLicencias-error.txt'
+          if (Test-Path $err) { Get-Content $err }
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeneradorLicencias
+          path: salida/GeneradorLicencias.exe
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autoprueba
+          path: autoprueba/
+          retention-days: 7
+
+  compatibilidad-android:
+    needs: compilar-exe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: autoprueba
+          path: autoprueba
+      - name: La app acepta las licencias de Windows
+        run: |
+          ANDROID_JAR=$(ls -d "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)
+          mkdir -p clases
+          javac -encoding UTF-8 -cp "$ANDROID_JAR" -d clases \
+            app/src/main/java/sv/edu/ues/fm/navegadorseguro/Licencia.java \
+            herramientas/generador-licencias/prueba/PruebaCompatibilidad.java
+          java -cp clases sv.edu.ues.fm.navegadorseguro.PruebaCompatibilidad autoprueba
