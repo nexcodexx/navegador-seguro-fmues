@@ -12,8 +12,9 @@ import java.util.Locale;
  * true  = la restricción está activa (como en la versión 12.0 repartida).
  * false = la restricción está apagada.
  *
- * PR #3 (versión para exámenes): TODAS en true, igual que la 12.0 repartida.
- * PR #2 ("navegador limpio") las tenía todas en false, solo para pruebas.
+ * Se activan de a una, un PR por restricción, partiendo del PR #2 (todas en false):
+ *   PR #3: SALIDA_CON_CONTRASENA.
+ * Con TODAS en true el comportamiento es el de la 12.0 repartida.
  *
  * Lo que NO depende de estos interruptores (y por lo tanto sigue funcionando siempre):
  * - Integración Moodle/SEB: detección de config.php, descarga del .seb, Config Key,
@@ -31,34 +32,34 @@ public final class Restricciones {
      * "Para continuar el examen, activa la fijación de pantalla" y el registro de
      * "salidas forzadas" cuando el alumno quita la fijación.
      */
-    public static final boolean FIJAR_PANTALLA = true;
+    public static final boolean FIJAR_PANTALLA = false;
 
     /** Bloquea capturas y grabación de pantalla (FLAG_SECURE) durante el intento. */
-    public static final boolean BLOQUEAR_CAPTURAS = true;
+    public static final boolean BLOQUEAR_CAPTURAS = false;
 
     /**
      * Cuenta como incidencia salir de la app o mandarla al fondo durante el intento,
      * y muestra el aviso rojo de incidencia.
      */
-    public static final boolean INCIDENCIAS = true;
+    public static final boolean INCIDENCIAS = false;
 
     /** Espera obligatoria tras cada incidencia (30 s, 30 s, 1 min, 2 min, 5 min...). */
-    public static final boolean PENALIZACIONES = true;
+    public static final boolean PENALIZACIONES = false;
 
     /** Alarma sonora (3 pitidos) al volver a la app tras quitar la fijación. */
-    public static final boolean ALARMA = true;
+    public static final boolean ALARMA = false;
 
     /** Botón Atrás bloqueado durante el intento. */
-    public static final boolean BLOQUEAR_ATRAS = true;
+    public static final boolean BLOQUEAR_ATRAS = false;
 
     /**
      * Solo deja abrir https://campus.ues.edu.sv. Apagado: permite cualquier sitio https
      * (http sigue sin funcionar porque la app no permite tráfico sin cifrar).
      */
-    public static final boolean SOLO_DOMINIO_CAMPUS = true;
+    public static final boolean SOLO_DOMINIO_CAMPUS = false;
 
     /** Desactiva la pulsación larga en la página (seleccionar y copiar texto). */
-    public static final boolean BLOQUEAR_COPIAR = true;
+    public static final boolean BLOQUEAR_COPIAR = false;
 
     /**
      * No deja abrir el intento (startattempt/attempt/processattempt/summary) hasta que se
@@ -67,14 +68,14 @@ public final class Restricciones {
      * Apagado: el intento se abre aunque no se haya cargado la configuración. Si el
      * cuestionario exige SEB en Moodle, Moodle sigue pidiendo su validación: eso no cambia.
      */
-    public static final boolean EXIGIR_CONFIG_SEB = true;
+    public static final boolean EXIGIR_CONFIG_SEB = false;
 
     /**
      * No deja que los enlaces abran otras apps (Play Store, correo, teléfono, WhatsApp...),
      * por ejemplo los enlaces intent:// o market://. Apagado: se abre la app que corresponda.
      * Los enlaces web (https) no dependen de este interruptor sino de SOLO_DOMINIO_CAMPUS.
      */
-    public static final boolean BLOQUEAR_ENLACES_A_APPS = true;
+    public static final boolean BLOQUEAR_ENLACES_A_APPS = false;
 
     /** Pide la contraseña de salida de Moodle para salir después de entregar el examen. */
     public static final boolean SALIDA_CON_CONTRASENA = true;

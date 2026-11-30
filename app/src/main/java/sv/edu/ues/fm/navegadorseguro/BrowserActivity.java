@@ -195,7 +195,7 @@ public final class BrowserActivity extends Activity {
         if (z) {
             TextView textView = this.i;
             if (textView != null) {
-                textView.setText(Restricciones.SALIDA_CON_CONTRASENA ? "Entrega finalizada. Usa la contraseña de Moodle para salir." : "Entrega finalizada.");
+                textView.setText(salidaPideContrasena() ? "Entrega finalizada. Usa la contraseña de Moodle para salir." : "Entrega finalizada.");
             } else {
                 e2.r("completionMessageText");
                 throw null;
@@ -2336,6 +2336,16 @@ public final class BrowserActivity extends Activity {
      * Salida después de entregar el examen cuando Restricciones.SALIDA_CON_CONTRASENA está
      * apagada. Hace los mismos pasos que la salida con contraseña (q, caso 0), sin pedirla.
      */
+    public final boolean salidaPideContrasena() {
+        if (!Restricciones.SALIDA_CON_CONTRASENA) {
+            return false;
+        }
+        r0 r0Var = this.s;
+        // Solo si el cuestionario cargó una contraseña de salida (configuración SEB). Si no
+        // hay ninguna, nadie podría escribirla y el alumno quedaría atrapado al terminar.
+        return r0Var == null || e2.f(r0Var.c.b.getString("quitHash", null));
+    }
+
     public final void salirTrasEntrega() {
         if (((s0) this.v.a) != s0.e) {
             return;
@@ -2345,7 +2355,7 @@ public final class BrowserActivity extends Activity {
             e2.r("auditLog");
             throw null;
         }
-        w0Var.a("COMPLETION", "EXIT_AUTHORIZED method=NO_PASSWORD_SWITCH");
+        w0Var.a("COMPLETION", "EXIT_AUTHORIZED method=" + (Restricciones.SALIDA_CON_CONTRASENA ? "NO_QUIT_PASSWORD_LOADED" : "NO_PASSWORD_SWITCH"));
         this.E = true;
         this.H = false;
         b("COMPLETED_EXIT");

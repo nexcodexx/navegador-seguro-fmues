@@ -106,7 +106,7 @@ public final /* synthetic */ class e implements View.OnClickListener {
                     if (r0Var6.c.c.a() || browserActivity.F) {
                         return;
                     }
-                    if (!Restricciones.SALIDA_CON_CONTRASENA) {
+                    if (!browserActivity.salidaPideContrasena()) {
                         browserActivity.salirTrasEntrega();
                         return;
                     }
