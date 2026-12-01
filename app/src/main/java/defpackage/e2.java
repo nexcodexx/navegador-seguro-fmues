@@ -70,7 +70,8 @@ public abstract class e2 {
             if (map$Entry.getValue() instanceof Map) {
                 Object value = map$Entry.getValue();
                 value.getClass();
-                if (!((Map) value).isEmpty()) {
+                if (((Map) value).isEmpty()) {
+                    continue;
                 }
             }
             arrayList.add(obj2);
@@ -477,7 +478,8 @@ public abstract class e2 {
             byteArrayOutputStream.write(bArr, 0, i);
         }
     }
-    /**
+
+    /**
      * Convierte un nodo de plist XML (archivo .seb de Moodle) en datos Java.
      * jadx no pudo descompilar este método; reconstruido instrucción por instrucción del bytecode.
      * Tipos: integer->Long, real->Double (finito), true/false->Boolean, string/date->String,
